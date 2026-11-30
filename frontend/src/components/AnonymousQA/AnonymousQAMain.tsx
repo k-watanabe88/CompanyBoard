@@ -7,15 +7,21 @@ import AnonymousQAPosts from './AnonymousQAPosts';
 import AnonymousQAToolbar from "./AnonymousQAToolbar";
 
 type AnonymousQAMainProps = {
-    onNoticeClick: (notice: AnonymousQAData) => void;
+    questionList: AnonymousQAData[];
+    selectedTab: number;
+    onTabChange: (value: number) => void;
+    onQuestionClick: (postId: number) => void;
     onPostClick: () => void;
-    onSearch: () => void;
+    onResolveClick: (postId: number) => void;
 };
 
 const AnonymousQAMain = ({
-    onNoticeClick,
+    questionList,
+    selectedTab,
+    onTabChange,
+    onQuestionClick,
     onPostClick,
-    onSearch
+    onResolveClick
 }: AnonymousQAMainProps) => {
 
     return (
@@ -59,9 +65,13 @@ const AnonymousQAMain = ({
 
             <AnonymousQAToolbar
                 onPostClick={onPostClick}
+                selectedTab={selectedTab}
+                onTabChange={onTabChange}
             />
             <AnonymousQAPosts
-                onNoticeClick={onNoticeClick}
+                questionList={questionList}
+                onQuestionClick={onQuestionClick}
+                onResolveClick={onResolveClick}
             />
         </>
     );

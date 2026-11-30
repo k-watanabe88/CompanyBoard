@@ -39,5 +39,7 @@ builder.Services.AddScoped<ITechnicalArticleDAO, TechnicalArticleDAO>();
 builder.Services.AddScoped<ITechnicalArticleService, TechnicalArticleService>();
 builder.Services.AddScoped<ITechnicalOutputDAO, TechnicalOutputDAO>();
 builder.Services.AddScoped<ITechnicalOutputService, TechnicalOutputService>();
+builder.Services.AddScoped<IAnonymousQADAO, AnonymousQADAO>();
+builder.Services.AddScoped<IAnonymousQAService, AnonymousQAService>();
 
 builder.Build().Run();

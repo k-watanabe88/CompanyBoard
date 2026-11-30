@@ -13,9 +13,9 @@ public partial class AnonymouQaquestion
 
     public int? UserId { get; set; }
 
-    public DateTime? CreatedAt { get; set; }
+    public DateTime CreatedAt { get; set; }
 
-    public bool? IsResolved { get; set; }
+    public bool IsResolved { get; set; }
 
     public virtual ICollection<AnonymouQaanser> AnonymouQaansers { get; set; } = new List<AnonymouQaanser>();
 

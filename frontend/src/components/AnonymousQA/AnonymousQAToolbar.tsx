@@ -6,29 +6,26 @@ import Button from "@mui/material/Button";
 
 type AnonymousQAToolbarProps = {
     onPostClick: () => void;
+    selectedTab: number;
+    onTabChange: (value: number) => void;
 }
 
-const AnonymousQAToolbar = ({ onPostClick }: AnonymousQAToolbarProps) => {
+const AnonymousQAToolbar = ({ onPostClick, selectedTab, onTabChange }: AnonymousQAToolbarProps) => {
 
-    const [value, setValue] = React.useState('one');
-
-    const handleChange = (event: React.SyntheticEvent, newValue: string) => {
-        setValue(newValue);
-    };
 
     return (
         <Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                 <Tabs
-                    value={value}
-                    onChange={handleChange}
+                    value={selectedTab}
+                    onChange={(_, newValue) => onTabChange(newValue)}
                     textColor="secondary"
                     indicatorColor="secondary"
                     aria-label="secondary tabs example"
                 >
-                    <Tab value="one" label="未解決" />
-                    <Tab value="two" label="解決済み" />
-                    <Tab value="three" label="投稿履歴" />
+                    <Tab value={0} label="未解決" />
+                    <Tab value={1} label="解決済み" />
+                    <Tab value={2} label="投稿履歴" />
                 </Tabs>
                 <Box sx={{
                     display: 'flex',

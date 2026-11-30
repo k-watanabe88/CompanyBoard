@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import {
     Box,
@@ -9,15 +8,26 @@ import {
     CardContent
 } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
+import type { AnonymousQAAnserData } from '../../types/AnonymousQAAnserData';
 
-const AnonymouQAAnserForm = () => {
+type AnonymousQAAnserFormProps = {
+    sendAnser: (commentData: AnonymousQAAnserData) => void;
+    postId: number;
+};
+
+const AnonymouQAAnserForm = ({ sendAnser, postId }: AnonymousQAAnserFormProps) => {
     const [anser, setAnser] = useState('');
 
     const handleSubmit = () => {
         if (!anser.trim()) return;
 
-        console.log('送信コメント:', anser);
+        const anserData: AnonymousQAAnserData = {
+            Text: anser,
+            PostId: postId
+        };
 
+        console.log('送信コメント:', anser);
+        sendAnser(anserData);
         setAnser('');
     };
 
