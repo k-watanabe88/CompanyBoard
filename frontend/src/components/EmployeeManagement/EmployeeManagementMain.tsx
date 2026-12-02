@@ -3,27 +3,30 @@ import ForumIcon from '@mui/icons-material/Forum';
 import { Box } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import type { EmployeeData } from "../../types/EmployeeData";
-import EmployeeManegementList from './EmployeeManegementList';
-import EmployeeManegementToolbar from "./EmployeeManegementToolbar";
+import EmployeeManagementList from './EmployeeManagementList';
+import EmployeeManagementToolbar from "./EmployeeManagementToolbar";
+import SearchBar from "../Common/SearchBar";
 
-type EmployeeManegementMainProps = {
+type EmployeeManagementMainProps = {
     onEditClick: (notice: EmployeeData) => void;
     onRegistClick: () => void;
-    onSearch: () => void;
+    onSearch: (keyword: string) => void;
+    employeeList: EmployeeData[];
 };
 
-const EmployeeManegementMain = ({
+const EmployeeManagementMain = ({
     onEditClick,
     onRegistClick,
-    onSearch
-}: EmployeeManegementMainProps) => {
+    onSearch,
+    employeeList
+}: EmployeeManagementMainProps) => {
 
     return (
         <>
             <Box
                 sx={{
                     display: 'flex',
-                    justifyContent: 'left',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
                     mb: 3,
                     width: '100%',
@@ -55,16 +58,20 @@ const EmployeeManegementMain = ({
                         システムを利用する社員のアカウント情報や権限の管理を行います。
                     </Typography>
                 </Box>
+                <Box sx={{ minWidth: 300 }}>
+                    <SearchBar onSearch={onSearch} />
+                </Box>
             </Box>
 
-            <EmployeeManegementToolbar
+            <EmployeeManagementToolbar
                 onRegistClick={onRegistClick}
             />
-            <EmployeeManegementList
+            <EmployeeManagementList
                 onEditClick={onEditClick}
+                employeeList={employeeList}
             />
         </>
     );
 };
 
-export default EmployeeManegementMain;
+export default EmployeeManagementMain;

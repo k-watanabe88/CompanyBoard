@@ -13,23 +13,34 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import ArrowBackSharpIcon from '@mui/icons-material/ArrowBackSharp';
 import { useState } from 'react';
 import type { EmployeeData } from '../../types/EmployeeData';
+import { updateEmployee, deactivateEmployee } from '../../services/EmployeeManagementService';
 
-type EmployeeManegementEditProps = {
+type EmployeeManagementEditProps = {
     employee: EmployeeData;
     onClose: () => void;
 };
 
-const EmployeeManegementEdit = ({ employee, onClose }: EmployeeManegementEditProps) => {
-    const [employeeId, setEmployeeId] = useState(employee.id);
-    const [name, setName] = useState(employee.name);
-    const [department, setDepartment] = useState(employee.department);
-    const [role, setRole] = useState(employee.role);
+const EmployeeManagementEdit = ({ employee, onClose }: EmployeeManagementEditProps) => {
+    const [employeeId, setEmployeeId] = useState(employee.EmployeeId);
+    const [name, setName] = useState(employee.Name);
+    const [department, setDepartment] = useState(employee.Department);
+    const [role, setRole] = useState(employee.Role);
 
-    const handleUpdate = () => {
+    const handleUpdate = async () => {
+        const updateUserData: EmployeeData = {
+            Id: employee.Id,
+            EmployeeId: employeeId,
+            Name: name,
+            Department: department,
+            Role: role
+        };
+        await updateEmployee(updateUserData);
+        onClose();
     };
 
-    const handleDelete = () => {
-        console.log('社員情報を削除:', employeeId);
+    const handleDelete = async () => {
+        await deactivateEmployee(employee.Id);
+        onClose();
     };
 
     return (
@@ -147,7 +158,7 @@ const EmployeeManegementEdit = ({ employee, onClose }: EmployeeManegementEditPro
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
                     >
-                        <MenuItem value="一般ユーザー">一般ユーザー</MenuItem>
+                        <MenuItem value="一般">一般</MenuItem>
                         <MenuItem value="管理者">管理者</MenuItem>
                         <MenuItem value="最高管理者">最高管理者</MenuItem>
                     </TextField>
@@ -215,4 +226,4 @@ const EmployeeManegementEdit = ({ employee, onClose }: EmployeeManegementEditPro
     );
 };
 
-export default EmployeeManegementEdit;
+export default EmployeeManagementEdit;

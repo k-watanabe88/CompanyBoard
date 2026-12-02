@@ -11,19 +11,30 @@ import PersonRemoveIcon from '@mui/icons-material/PersonRemove';
 import SendIcon from '@mui/icons-material/Send';
 import ArrowBackSharpIcon from '@mui/icons-material/ArrowBackSharp';
 import { useState } from 'react';
+import type { EmployeeRegistData } from '../../types/EmployeeRegistData';
+import { registEmployee } from '../../services/EmployeeManagementService';
 
-type EmployeeManegementRegistProps = {
+type EmployeeManagementRegistProps = {
     onClose: () => void;
 };
 
-const EmployeeManegementRegist = ({  onClose }: EmployeeManegementRegistProps) => {
+const EmployeeManagementRegist = ({  onClose }: EmployeeManagementRegistProps) => {
     const [employeeId, setEmployeeId] = useState("");
     const [name, setName] = useState("");
     const [department, setDepartment] = useState("");
     const [role, setRole] = useState("");
     const [password, setPassword] = useState("");
 
-    const handleUpdate = () => {
+    const handleRegist = async () => {
+        const registUserData: EmployeeRegistData = {
+            EmployeeId: employeeId,
+            Name: name,
+            Department: department,
+            Role: role,
+            Password: password,
+        };
+        await registEmployee(registUserData);
+        onClose();
     };
 
     return (
@@ -172,7 +183,7 @@ const EmployeeManegementRegist = ({  onClose }: EmployeeManegementRegistProps) =
                     <Button
                         variant="contained"
                         startIcon={<SendIcon />}
-                        onClick={handleUpdate}
+                        onClick={handleRegist}
                         sx={{
                             width: 192,
                             minHeight: 42,
@@ -193,4 +204,4 @@ const EmployeeManegementRegist = ({  onClose }: EmployeeManegementRegistProps) =
     );
 };
 
-export default EmployeeManegementRegist;
+export default EmployeeManagementRegist;

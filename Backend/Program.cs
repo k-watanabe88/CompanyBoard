@@ -24,7 +24,7 @@ if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("APPLICATIONINSIGHT
         .UseAzureMonitorExporter();
 }
 
-//DB�Ƃ̐ڑ��ݒ�
+//DB�Ƃ̐ڑ��ݒ�
 builder.Services.AddDbContext<CompanyBoardContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")
@@ -41,5 +41,6 @@ builder.Services.AddScoped<ITechnicalOutputDAO, TechnicalOutputDAO>();
 builder.Services.AddScoped<ITechnicalOutputService, TechnicalOutputService>();
 builder.Services.AddScoped<IAnonymousQADAO, AnonymousQADAO>();
 builder.Services.AddScoped<IAnonymousQAService, AnonymousQAService>();
+builder.Services.AddScoped<IEmployeeManagementService, EmployeeManagementService>();
 
 builder.Build().Run();

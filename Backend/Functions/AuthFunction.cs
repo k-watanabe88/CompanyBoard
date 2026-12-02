@@ -45,4 +45,6 @@ public class AuthFunction
         await response.WriteAsJsonAsync(responseUserInfo);
         return response;
     }
+
+    
 }

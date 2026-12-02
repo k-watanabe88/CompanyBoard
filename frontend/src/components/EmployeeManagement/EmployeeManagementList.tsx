@@ -13,24 +13,10 @@ import {
 import EditIcon from '@mui/icons-material/Edit';
 import type { EmployeeData } from '../../types/EmployeeData';
 
-type EmployeeManegementListProps = {
+type EmployeeManagementListProps = {
     onEditClick: (employee: EmployeeData) => void;
+    employeeList: EmployeeData[];
 };
-
-const employees: EmployeeData[] = [
-    { id: 'EMP003', name: '鈴木 一郎', department: 'エンジニア部', role: '一般' },
-    { id: 'EMP004', name: '高橋 健', department: 'エンジニア部', role: '一般' },
-    { id: 'EMP005', name: '田中 誠', department: 'エンジニア部', role: '一般' },
-    { id: 'EMP006', name: '伊藤 優', department: 'エンジニア部', role: '管理者' },
-    { id: 'EMP007', name: '中村 翔', department: 'エンジニア部', role: '管理者' },
-    { id: 'EMP008', name: '小林 直樹', department: 'エンジニア部', role: '管理者' },
-    { id: 'EMP009', name: '加藤 美咲', department: 'エンジニア部', role: '最高管理者' },
-    { id: 'EMP010', name: '渡辺 智也', department: 'エンジニア部', role: '最高管理者' },
-    { id: 'EMP011', name: '佐藤 花子', department: '管理部', role: '管理者' },
-    { id: 'EMP013', name: '田中 太郎', department: 'エンジニア部', role: '一般' },
-    { id: 'EMP014', name: '津田 直哉', department: 'エンジニア部', role: '一般' },
-    { id: 'EMP015', name: '刈谷 周大', department: '営業部', role: '管理者' },
-];
 
 const roleStyles = {
     一般: {
@@ -50,7 +36,7 @@ const roleStyles = {
     },
 };
 
-const EmployeeManegementList = ({ onEditClick }: EmployeeManegementListProps) => {
+const EmployeeManagementList = ({ onEditClick,employeeList }: EmployeeManagementListProps) => {
 
     return (
         <Box sx={{ width: '100%', minWidth: 800 }}>
@@ -101,9 +87,9 @@ const EmployeeManegementList = ({ onEditClick }: EmployeeManegementListProps) =>
                     </TableHead>
 
                     <TableBody>
-                        {employees.map((employee) => (
+                        {employeeList.map((employee) => (
                             <TableRow
-                                key={employee.id}
+                                key={employee.Id}
                                 hover
                                 sx={{
                                     '&:last-child td': {
@@ -117,20 +103,20 @@ const EmployeeManegementList = ({ onEditClick }: EmployeeManegementListProps) =>
                                         fontWeight: 600,
                                     }}
                                 >
-                                    {employee.id}
+                                    {employee.EmployeeId}
                                 </TableCell>
 
                                 <TableCell sx={{ fontWeight: 600 }}>
-                                    {employee.name}
+                                    {employee.Name}
                                 </TableCell>
 
                                 <TableCell>
-                                    {employee.department}
+                                    {employee.Department}
                                 </TableCell>
 
                                 <TableCell>
                                     <Chip
-                                        label={employee.role}
+                                        label={employee.Role}
                                         size="small"
                                         variant="outlined"
                                         sx={{
@@ -173,4 +159,4 @@ const EmployeeManegementList = ({ onEditClick }: EmployeeManegementListProps) =>
     );
 };
 
-export default EmployeeManegementList;
+export default EmployeeManagementList;

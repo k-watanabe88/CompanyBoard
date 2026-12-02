@@ -3,11 +3,11 @@ import AddIcon from '@mui/icons-material/Add';
 import { Box, Tab, Tabs } from "@mui/material";
 import Button from "@mui/material/Button";
 
-type EmployeeManegementToolbarProps = {
+type EmployeeManagementToolbarProps = {
     onRegistClick: () => void;
 }
 
-const EmployeeManegementToolbar = ({ onRegistClick }: EmployeeManegementToolbarProps) => {
+const EmployeeManagementToolbar = ({ onRegistClick }: EmployeeManagementToolbarProps) => {
 
     const [value, setValue] = React.useState('one');
 
@@ -41,4 +41,4 @@ const EmployeeManegementToolbar = ({ onRegistClick }: EmployeeManegementToolbarP
     );
 }
 
-export default EmployeeManegementToolbar;
+export default EmployeeManagementToolbar;

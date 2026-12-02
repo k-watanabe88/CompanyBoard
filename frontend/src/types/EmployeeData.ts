@@ -1,11 +1,12 @@
 /**
- * 
+ * 社員情報のデータ型
  */
 type EmployeeData = {
-    id: string;
-    name: string;
-    department: string;
-    role: string;
+    Id: number;
+    EmployeeId: string;
+    Name: string;
+    Department: string;
+    Role: string;
 };
 
 export type {EmployeeData}
